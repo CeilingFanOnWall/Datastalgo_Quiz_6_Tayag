@@ -1,0 +1,13 @@
+import React from 'react';
+
+const Footer = () => {
+  return (
+    <footer className="bg-light text-center py-3 mt-5">
+      <div className="container">
+        <span className="text-muted">&copy; {new Date().getFullYear()} Service Platform</span>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;

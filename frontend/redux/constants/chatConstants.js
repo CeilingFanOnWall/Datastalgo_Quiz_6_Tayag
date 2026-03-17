@@ -1,0 +1,4 @@
+// Chatbot action types
+export const CHATBOT_ASK_REQUEST = 'CHATBOT_ASK_REQUEST';
+export const CHATBOT_ASK_SUCCESS = 'CHATBOT_ASK_SUCCESS';
+export const CHATBOT_ASK_FAIL = 'CHATBOT_ASK_FAIL';
