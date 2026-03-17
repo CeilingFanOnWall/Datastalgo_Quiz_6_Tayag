@@ -4,6 +4,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import './App.css';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import ProtectedRoute from './components/ProtectedRoute';
 import HomeScreen from './screens/HomeScreen';
 import DetailScreen from './screens/DetailScreen';
 import SignIn from './screens/SignIn';
@@ -27,13 +28,62 @@ function App() {
             <Route path="/service/:id" element={<DetailScreen />} />
             <Route path="/login" element={<SignIn />} />
             <Route path="/register" element={<SignUp />} />
-            <Route path="/apply-seller" element={<ApplySeller />} />
-            <Route path="/admin/users" element={<UserScreen />} />
-            <Route path="/seller/dashboard" element={<SellerDashboard />} />
-            <Route path="/profile" element={<UserProfile />} />
-            <Route path="/subscriptions" element={<SubscriptionScreen />} />
-            <Route path="/admin/subscriptions" element={<SubscriptionList />} />
-            <Route path="/chatbot" element={<ChatbotScreen />} />
+            <Route
+              path="/apply-seller"
+              element={(
+                <ProtectedRoute>
+                  <ApplySeller />
+                </ProtectedRoute>
+              )}
+            />
+            <Route
+              path="/admin/users"
+              element={(
+                <ProtectedRoute allowedRoles={['Admin']}>
+                  <UserScreen />
+                </ProtectedRoute>
+              )}
+            />
+            <Route
+              path="/seller/dashboard"
+              element={(
+                <ProtectedRoute allowedRoles={['Seller']}>
+                  <SellerDashboard />
+                </ProtectedRoute>
+              )}
+            />
+            <Route
+              path="/profile"
+              element={(
+                <ProtectedRoute>
+                  <UserProfile />
+                </ProtectedRoute>
+              )}
+            />
+            <Route
+              path="/subscriptions"
+              element={(
+                <ProtectedRoute>
+                  <SubscriptionScreen />
+                </ProtectedRoute>
+              )}
+            />
+            <Route
+              path="/admin/subscriptions"
+              element={(
+                <ProtectedRoute allowedRoles={['Admin']}>
+                  <SubscriptionList />
+                </ProtectedRoute>
+              )}
+            />
+            <Route
+              path="/chatbot"
+              element={(
+                <ProtectedRoute>
+                  <ChatbotScreen />
+                </ProtectedRoute>
+              )}
+            />
           </Routes>
         </div>
       </main>

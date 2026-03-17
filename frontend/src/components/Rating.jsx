@@ -44,7 +44,7 @@ function Rating({value, text, color = '#f8e825'}) {
             }>
         </i>
 
-        <span style={{ color: '#112d49' }}>{text && text}</span> 
+        <span style={{ color }}>{text && text}</span> 
     
     </div>
   )

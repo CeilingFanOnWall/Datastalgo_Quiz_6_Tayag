@@ -1,5 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { Link, useNavigate } from 'react-router-dom';
+
 import { register } from '../redux/actions/userActions';
 
 const SignUp = () => {
@@ -15,9 +17,23 @@ const SignUp = () => {
     confirm_password: '',
   });
   const [message, setMessage] = useState(null);
+
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const userRegister = useSelector((state) => state.userRegister);
   const { loading, error, userInfo } = userRegister;
+
+  useEffect(() => {
+    if (userInfo) {
+      const timer = setTimeout(() => {
+        navigate('/login');
+      }, 1200);
+
+      return () => clearTimeout(timer);
+    }
+
+    return undefined;
+  }, [navigate, userInfo]);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -39,7 +55,7 @@ const SignUp = () => {
         <h1 className="mb-4">Sign Up</h1>
         {message && <div className="alert alert-danger">{message}</div>}
         {error && <div className="alert alert-danger">{error}</div>}
-        {userInfo && <div className="alert alert-success">Registration successful!</div>}
+        {userInfo && <div className="alert alert-success">Registration successful. Redirecting to sign in...</div>}
         <form onSubmit={handleSubmit}>
           <div className="mb-3">
             <label>Email</label>
@@ -86,6 +102,9 @@ const SignUp = () => {
             {loading ? 'Registering...' : 'Register'}
           </button>
         </form>
+        <p className="mt-3 mb-0 text-muted">
+          Already registered? <Link to="/login">Sign in here</Link>
+        </p>
       </div>
     </div>
   );

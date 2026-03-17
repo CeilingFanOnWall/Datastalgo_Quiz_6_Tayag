@@ -6,7 +6,7 @@ const Header = () => {
     <header>
       <nav className="navbar navbar-expand-lg navbar-dark bg-primary">
         <div className="container">
-          <Link className="navbar-brand" to="/">Service Platform</Link>
+          <Link className="navbar-brand" to="/">Tree Service</Link>
           <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
             <span className="navbar-toggler-icon"></span>
           </button>
@@ -18,7 +18,6 @@ const Header = () => {
               <li className="nav-item">
                 <Link className="nav-link" to="/register">Sign Up</Link>
               </li>
-              {/* Add more nav links as needed */}
             </ul>
           </div>
         </div>

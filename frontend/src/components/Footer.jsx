@@ -4,7 +4,7 @@ const Footer = () => {
   return (
     <footer className="bg-light text-center py-3 mt-5">
       <div className="container">
-        <span className="text-muted">&copy; {new Date().getFullYear()} Service Platform</span>
+        <span className="text-muted">&copy; {new Date().getFullYear()} Tree Service Site</span>
       </div>
     </footer>
   );
